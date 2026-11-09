@@ -1,0 +1,16 @@
+{% load static %}<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}UniWebDev — Thoughtful software for better teaching and learning{% endblock %}</title>
+  <meta name="description" content="University Web Developer creates focused educational applications for universities, educators and students.">
+  <meta property="og:title" content="UniWebDev — Educational applications"><meta property="og:description" content="Thoughtful software for better teaching, learning and assessment.">
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+{% block content %}{% endblock %}
+<script src="{% static 'js/site.js' %}"></script>
+</body>
+</html>
+

@@ -1,0 +1,26 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-uniwebdev}
+      POSTGRES_USER: ${POSTGRES_USER:-uniwebdev}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-uniwebdev}
+    volumes: [postgres_data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-uniwebdev} -d ${POSTGRES_DB:-uniwebdev}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  web:
+    build: .
+    env_file:
+      - path: .env
+        required: false
+    command: sh -c "python manage.py migrate && python manage.py seed_content && gunicorn config.wsgi:application --bind 0.0.0.0:8000"
+    ports: ["8015:8000"]
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  postgres_data:
+
