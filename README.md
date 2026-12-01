@@ -1,6 +1,6 @@
 # UniWebDev
 
-Single-page Django portfolio for educational applications, using PostgreSQL and Docker Compose.
+Single-page Django profile site for Dr. Robert Treharne (School of Biosciences, University of Liverpool), with a tools showcase and contact form, using PostgreSQL and Docker Compose.
 
 ## Local development
 
@@ -9,7 +9,6 @@ cp .env.example .env
 python -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
 python manage.py migrate
-python manage.py seed_content
 python manage.py runserver
 ```
 
@@ -20,11 +19,15 @@ cp .env.example .env
 docker compose up --build
 ```
 
-Create an administrator with `python manage.py createsuperuser`, then visit `/admin/` to edit applications, enquiries and meeting types.
+Create an administrator with `python manage.py createsuperuser`, then visit `/admin/` to read enquiries.
 
-## Google Calendar
+For development, add the override file so that edits show up on a browser refresh without rebuilding, then visit http://localhost:8015:
 
-Create a Google Cloud OAuth web application, enable Google Calendar API, add the value of `GOOGLE_REDIRECT_URI` as an authorised redirect URI, and put the client credentials in `.env`. The booking page at `/book/` then supports the account connection flow. For production, use HTTPS and a persistent encrypted session strategy; the current MVP stores the OAuth token in the signed Django session.
+```bash
+docker compose -f docker-compose.yml -f docker-compose.dev.yml up
+```
+
+Rebuild (add `--build`) after changing `requirements.txt` or the `Dockerfile`. Do not use the override in production.
 
 ## Production
 

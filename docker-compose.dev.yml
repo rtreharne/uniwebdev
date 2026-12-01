@@ -1,0 +1,7 @@
+# Development only: live code from this folder, with auto-reload.
+services:
+  web:
+    volumes: [".:/app"]
+    environment:
+      DJANGO_DEBUG: "1"
+    command: sh -c "python manage.py migrate && python manage.py runserver 0.0.0.0:8000"
